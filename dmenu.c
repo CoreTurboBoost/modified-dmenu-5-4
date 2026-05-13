@@ -59,6 +59,8 @@ static Clr *scheme[SchemeLast];
 static int (*fstrncmp)(const char *, const char *, size_t) = strncmp;
 static char *(*fstrstr)(const char *, const char *) = strstr;
 
+#define CLAMP(x, min, max) (MIN(MAX(x, min), max))
+
 static unsigned int
 textw_clamp(const char *str, unsigned int n)
 {
@@ -610,6 +612,7 @@ setup(void)
 	utf8 = XInternAtom(dpy, "UTF8_STRING", False);
 
 	/* calculate menu geometry */
+    optionWindowMenuWidthMul = CLAMP(optionWindowMenuWidthMul, 0.0f, 1.0f);
 	bh = drw->fonts->h + optionItemPaddingPx;
 	optionItemLineCount = MAX(optionItemLineCount, MIN_ITEMS_COUNT);
 	mh = (optionItemLineCount + 1) * bh;
@@ -639,9 +642,9 @@ setup(void)
 				if (INTERSECT(x, y, 1, 1, info[i]) != 0)
 					break;
 
-		x = info[i].x_org;
+		mw = info[i].width * optionWindowMenuWidthMul;
+		x = info[i].x_org + (info[i].width / 2) - (mw / 2);
 		y = info[i].y_org + (info[i].height / 2) - (mh / 2);
-		mw = info[i].width;
 		XFree(info);
 	} else
 #endif

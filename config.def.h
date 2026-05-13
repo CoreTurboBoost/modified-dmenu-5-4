@@ -18,6 +18,10 @@ static unsigned int optionItemLineCount      = 5;
 /* The number of pixel used to separate items */
 static unsigned int optionItemPaddingPx = 5;
 
+/* Multiplier that is applied to the windows width, to get the menu's width
+ * Should not be greater than 1 (program will clamp to make sure of this) */
+static float optionWindowMenuWidthMul = 2.0f/5.0f;
+
 /*
  * Characters not considered part of a word while deleting words
  * for example: " /?\"&[]"
