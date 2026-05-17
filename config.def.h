@@ -3,6 +3,7 @@
 
 /* -fn option overrides fonts[0]; default X11 font or font set */
 static const char *fonts[] = {
+    "DejaVuMonoSans:size=15",
 	"monospace:size=15"
 };
 static const char *prompt      = NULL;      /* -p  option; prompt to the left of input field */
