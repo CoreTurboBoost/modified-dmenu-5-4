@@ -6,13 +6,15 @@ static const char *fonts[] = {
     "DejaVuMonoSans:size=15",
 	"monospace:size=15"
 };
-static const char *prompt      = NULL;      /* -p  option; prompt to the left of input field */
+static const char *placeHolderText = NULL;  /* -p  option; place holder text
+                                               where there is not input */
 static const char *colors[SchemeLast][2] = {
 	/*                  fg         bg     */
 	[SchemeNorm] = { "#77ff77", "#222232" },
 	//[SchemeSel] = { "#ffee55", "#bbaa11" }, /* Yellow on Orange */
 	[SchemeSel] = { "#77ff77", "#009900" },
 	[SchemeOut] = { "#000000", "#00ffff" },
+	[SchemePlaceHolder] = { "#44ee44", "#222232" },
 };
 /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
 static unsigned int optionItemLineCount      = 5;

@@ -27,7 +27,7 @@
 #define TEXTW(X)              (drw_fontset_getwidth(drw, (X)) + lrpad)
 
 /* enums */
-enum { SchemeNorm, SchemeSel, SchemeOut, SchemeLast }; /* color schemes */
+enum { SchemeNorm, SchemeSel, SchemeOut, SchemePlaceHolder, SchemeLast }; /* color schemes */
 
 struct item {
 	char *text;
@@ -38,7 +38,7 @@ struct item {
 static char text[BUFSIZ] = "";
 static char *embed;
 static int bh, mw, mh;
-static int inputw = 0, promptw;
+static int inputw = 0;
 static int lrpad; /* sum of left and right padding */
 static size_t cursor;
 static struct item *items = NULL;
@@ -153,24 +153,27 @@ drawmenu(void)
 	drw_setscheme(drw, scheme[SchemeNorm]);
 	drw_rect(drw, 0, 0, mw, mh, 1, 1);
 
-	if (prompt && *prompt) {
-		drw_setscheme(drw, scheme[SchemeSel]);
-		x = drw_text(drw, x, 0, promptw, bh, lrpad / 2, prompt, 0);
-	}
-	/* draw input field */
 	w = (!matches) ? mw - x : inputw;
-	drw_setscheme(drw, scheme[SchemeNorm]);
-	drw_text(drw, x, 0, w, bh, lrpad / 2, text, 0);
+	/* draw place holder text */
+	if (placeHolderText && *placeHolderText && text[0] == 0) {
+		drw_setscheme(drw, scheme[SchemePlaceHolder]);
+		drw_text(drw, x, 0, w, bh, lrpad / 2, placeHolderText, 0);
+	} else {
+		/* draw input field */
+		drw_setscheme(drw, scheme[SchemeNorm]);
+		drw_text(drw, x, 0, w, bh, lrpad / 2, text, 0);
+	}
 
+	drw_setscheme(drw, scheme[SchemeNorm]);
 	curpos = TEXTW(text) - TEXTW(&text[cursor]);
 	if ((curpos += lrpad / 2 - 1) < w) {
 		drw_setscheme(drw, scheme[SchemeNorm]);
 		drw_rect(drw, x + curpos, 2, 2, bh - 4, 1, 0);
 	}
 
-    /* draw vertical list */
-    for (item = curr; item != next; item = item->right)
-        drawitem(item, x, y += bh, mw - x);
+	/* draw vertical list */
+	for (item = curr; item != next; item = item->right)
+		drawitem(item, x, y += bh, mw - x);
 	drw_map(drw, win, 0, 0, mw, mh);
 }
 
@@ -656,7 +659,6 @@ setup(void)
 		y = wa.height / 2 - mh / 2;
 		mw = wa.width / 2;
 	}
-	promptw = (prompt && *prompt) ? TEXTW(prompt) - lrpad / 4 : 0;
 	inputw = mw / 3; /* input width: ~33% of monitor width */
 	match();
 
@@ -694,7 +696,7 @@ setup(void)
 static void
 usage(void)
 {
-	die("usage: dmenu [-fiv] [-l lines] [-p prompt] [-fn font] [-m monitor]\n"
+	die("usage: dmenu [-fiv] [-l lines] [-p placeHolderText] [-fn font] [-m monitor]\n"
 	    "             [-nb color] [-nf color] [-sb color] [-sf color] [-w windowid]");
 }
 
@@ -721,8 +723,9 @@ main(int argc, char *argv[])
 			optionItemLineCount = MAX(atoi(argv[++i]), MIN_ITEMS_COUNT);
 		else if (!strcmp(argv[i], "-m"))
 			mon = atoi(argv[++i]);
-		else if (!strcmp(argv[i], "-p"))   /* adds prompt to left of input field */
-			prompt = argv[++i];
+		else if (!strcmp(argv[i], "-p"))   /* adds place-holder text to left of
+                                              input field */
+			placeHolderText = argv[++i];
 		else if (!strcmp(argv[i], "-fn"))  /* font or font set */
 			fonts[0] = argv[++i];
 		else if (!strcmp(argv[i], "-nb"))  /* normal background color */
