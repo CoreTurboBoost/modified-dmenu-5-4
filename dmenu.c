@@ -615,7 +615,7 @@ setup(void)
 	utf8 = XInternAtom(dpy, "UTF8_STRING", False);
 
 	/* calculate menu geometry */
-    optionWindowMenuWidthMul = CLAMP(optionWindowMenuWidthMul, 0.0f, 1.0f);
+	optionWindowMenuWidthMul = CLAMP(optionWindowMenuWidthMul, 0.0f, 1.0f);
 	bh = drw->fonts->h + optionItemPaddingPx;
 	optionItemLineCount = MAX(optionItemLineCount, MIN_ITEMS_COUNT);
 	mh = (optionItemLineCount + 1) * bh;
