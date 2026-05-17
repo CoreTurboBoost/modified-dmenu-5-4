@@ -3,7 +3,7 @@
 
 /* -fn option overrides fonts[0]; default X11 font or font set */
 static const char *fonts[] = {
-	"monospace:size=10"
+	"monospace:size=15"
 };
 static const char *prompt      = NULL;      /* -p  option; prompt to the left of input field */
 static const char *colors[SchemeLast][2] = {
@@ -16,7 +16,7 @@ static const char *colors[SchemeLast][2] = {
 static unsigned int optionItemLineCount      = 5;
 
 /* The number of pixel used to separate items */
-static unsigned int optionItemPaddingPx = 5;
+static unsigned int optionItemPaddingPx = 20;
 
 /* Multiplier that is applied to the windows width, to get the menu's width
  * Should not be greater than 1 (program will clamp to make sure of this) */
