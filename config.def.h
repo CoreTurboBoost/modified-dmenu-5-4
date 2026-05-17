@@ -14,7 +14,7 @@ static const char *colors[SchemeLast][2] = {
 	//[SchemeSel] = { "#ffee55", "#bbaa11" }, /* Yellow on Orange */
 	[SchemeSel] = { "#77ff77", "#009900" },
 	[SchemeOut] = { "#000000", "#00ffff" },
-	[SchemePlaceHolder] = { "#44ee44", "#222232" },
+	[SchemePlaceHolder] = { "#22dd22", "#222232" },
 };
 /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
 static unsigned int optionItemLineCount      = 5;
