@@ -220,6 +220,18 @@ drw_rect(Drw *drw, int x, int y, unsigned int w, unsigned int h, int filled, int
 	else
 		XDrawRectangle(drw->dpy, drw->drawable, drw->gc, x, y, w - 1, h - 1);
 }
+int
+drw_text_hidden(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lpad, const char *ascii_char, int text_length, int invert)
+{
+    char *str = malloc(text_length+1);
+    for (int i=0; i<text_length; i++) {
+        str[i] = *ascii_char;
+    }
+    str[text_length] = 0;
+    int width = drw_text(drw, x, y, w, h, lpad, str, invert);
+    free(str);
+    return width;
+}
 
 int
 drw_text(Drw *drw, int x, int y, unsigned int w, unsigned int h, unsigned int lpad, const char *text, int invert)

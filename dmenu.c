@@ -47,6 +47,8 @@ static struct item *matches, *matchend;
 static struct item *prev, *curr, *next, *sel;
 static int mon = -1, screen;
 
+static Bool textHidden = False;
+
 static Atom clip, utf8;
 static Display *dpy;
 static Window root, parentwin, win;
@@ -141,7 +143,13 @@ drawitem(struct item *item, int x, int y, int w)
 	else
 		drw_setscheme(drw, scheme[SchemeNorm]);
 
-	return drw_text(drw, x, y, w, bh, lrpad / 2, item->text, 0);
+    int width = 0;
+    if (textHidden) {
+        width = drw_text_hidden(drw, x, y, w, bh, lrpad / 2, "*", strlen(item->text), 0);
+    } else {
+        width = drw_text(drw, x, y, w, bh, lrpad / 2, item->text, 0);
+    }
+	return width;
 }
 
 static void
@@ -162,11 +170,23 @@ drawmenu(void)
 	} else {
 		/* draw input field */
 		drw_setscheme(drw, scheme[SchemeNorm]);
-		drw_text(drw, x, 0, w, bh, lrpad / 2, text, 0);
+		if (textHidden) {
+			drw_text_hidden(drw, x, 0, w, bh, lrpad / 2, "*", strlen(text), 0);
+		} else {
+			drw_text(drw, x, 0, w, bh, lrpad / 2, text, 0);
+		}
 	}
 
 	drw_setscheme(drw, scheme[SchemeNorm]);
-	curpos = TEXTW(text) - TEXTW(&text[cursor]);
+	int textlen = strlen(text);
+	char *str = malloc(textlen+1);
+	for (int i=0; i<textlen; i++) {
+		str[i] = '*';
+	}
+	str[textlen] = 0;
+	//curpos = TEXTW(text) - TEXTW(&text[cursor]);
+	curpos = TEXTW(str) - TEXTW(&str[cursor]);
+	free(str);
 	if ((curpos += lrpad / 2 - 1) < w) {
 		drw_setscheme(drw, scheme[SchemeNorm]);
 		drw_rect(drw, x + curpos, 2, 2, bh - 4, 1, 0);
@@ -734,6 +754,8 @@ main(int argc, char *argv[])
 			colors[SchemeNorm][ColBg] = argv[++i];
 		else if (!strcmp(argv[i], "-nf"))  /* normal foreground color */
 			colors[SchemeNorm][ColFg] = argv[++i];
+		else if (!strcmp(argv[i], "-s"))  /* Secrets, do not show raw text */
+			textHidden = True;
 		else if (!strcmp(argv[i], "-sb"))  /* selected background color */
 			colors[SchemeSel][ColBg] = argv[++i];
 		else if (!strcmp(argv[i], "-sf"))  /* selected foreground color */
