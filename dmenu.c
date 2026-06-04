@@ -720,8 +720,10 @@ main(int argc, char *argv[])
 		} else if (i + 1 == argc)
 			usage();
 		/* these options take one argument */
-		else if (!strcmp(argv[i], "-l"))   /* number of lines in vertical list */
-			optionItemLineCount = MAX(atoi(argv[++i]), MIN_ITEMS_COUNT);
+		else if (!strcmp(argv[i], "-l")) { /* number of lines in vertical list */
+			int val = atoi(argv[++i]);
+			optionItemLineCount = MAX(val, MIN_ITEMS_COUNT);
+		}
 		else if (!strcmp(argv[i], "-m"))
 			mon = atoi(argv[++i]);
 		else if (!strcmp(argv[i], "-p"))   /* adds place-holder text */
