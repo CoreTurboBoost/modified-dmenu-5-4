@@ -6,10 +6,12 @@ include config.mk
 SRC = drw.c dmenu.c stest.c util.c
 OBJ = $(SRC:.c=.o)
 
+OPT =-g
+
 all: dmenu stest
 
 .c.o:
-	$(CC) -c $(CFLAGS) $<
+	$(CC) $(OPT) -c $(CFLAGS) $<
 
 config.h: config.def.h
 	cp config.def.h $@
@@ -17,10 +19,10 @@ config.h: config.def.h
 $(OBJ): arg.h config.h config.mk drw.h
 
 dmenu: dmenu.o drw.o util.o
-	$(CC) -o $@ dmenu.o drw.o util.o $(LDFLAGS)
+	$(CC) $(OPT) -o $@ dmenu.o drw.o util.o $(LDFLAGS)
 
 stest: stest.o
-	$(CC) -o $@ stest.o $(LDFLAGS)
+	$(CC) $(OPT) -o $@ stest.o $(LDFLAGS)
 
 clean:
 	rm -f dmenu stest config.h $(OBJ) dmenu-$(VERSION).tar.gz
