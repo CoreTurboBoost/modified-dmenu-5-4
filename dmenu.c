@@ -656,9 +656,9 @@ setup(void)
 		if (!XGetWindowAttributes(dpy, parentwin, &wa))
 			die("could not get embedding window attributes: 0x%lx",
 			    parentwin);
+		mw = wa.width * optionWindowMenuWidthMul;
 		x = wa.width / 2 - mw / 2;
 		y = wa.height / 2 - mh / 2;
-		mw = wa.width / 2;
 	}
 	inputw = mw / 3; /* input width: ~33% of monitor width */
 	match();
