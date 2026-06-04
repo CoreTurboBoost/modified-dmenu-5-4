@@ -20,6 +20,7 @@
 #include "util.h"
 
 #define MIN_ITEMS_COUNT 1
+#define MIN_WINDOW_WIDTH_MUL 0.1
 
 /* macros */
 #define INTERSECT(x,y,w,h,r)  (MAX(0, MIN((x)+(w),(r).x_org+(r).width)  - MAX((x),(r).x_org)) \
@@ -615,7 +616,7 @@ setup(void)
 	utf8 = XInternAtom(dpy, "UTF8_STRING", False);
 
 	/* calculate menu geometry */
-	optionWindowMenuWidthMul = CLAMP(optionWindowMenuWidthMul, 0.0f, 1.0f);
+	optionWindowMenuWidthMul = CLAMP(optionWindowMenuWidthMul, MIN_WINDOW_WIDTH_MUL, 1.0f);
 	bh = drw->fonts->h + optionItemPaddingPx;
 	optionItemLineCount = MAX(optionItemLineCount, MIN_ITEMS_COUNT);
 	mh = (optionItemLineCount + 1) * bh;
