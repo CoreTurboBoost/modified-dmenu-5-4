@@ -551,8 +551,7 @@ readstdin(void)
         items[i].out = 0;
     }
     free(line);
-    if (items)
-        items[i].text = NULL;
+    if (items) { items[i].text = NULL; }
 	optionItemLineCount = MIN(optionItemLineCount, i);
 }
 
