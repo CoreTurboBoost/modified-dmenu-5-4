@@ -723,8 +723,7 @@ main(int argc, char *argv[])
 			optionItemLineCount = MAX(atoi(argv[++i]), MIN_ITEMS_COUNT);
 		else if (!strcmp(argv[i], "-m"))
 			mon = atoi(argv[++i]);
-		else if (!strcmp(argv[i], "-p"))   /* adds place-holder text to left of
-                                              input field */
+		else if (!strcmp(argv[i], "-p"))   /* adds place-holder text */
 			placeHolderText = argv[++i];
 		else if (!strcmp(argv[i], "-fn"))  /* font or font set */
 			fonts[0] = argv[++i];
