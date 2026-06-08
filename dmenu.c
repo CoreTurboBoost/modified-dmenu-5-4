@@ -791,7 +791,7 @@ setup(void)
 static void
 usage(void)
 {
-	die("usage: dmenu [-fiv] [-l lines] [-p placeHolderText] [-fn font] [-m monitor]\n"
+	die("usage: dmenu [-fivs] [-l lines] [-p placeHolderText] [-fn font] [-m monitor]\n"
 	    "             [-nb color] [-nf color] [-sb color] [-sf color] [-w windowid]");
 }
 
