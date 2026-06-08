@@ -531,6 +531,71 @@ draw:
 }
 
 static void
+buttonPress(XEvent *e) {
+	struct item *item;
+	XButtonPressedEvent *ev = &e->xbutton;
+	int x = 0, y = 0, h = bh, w;
+
+	if (ev->window != win)
+		return;
+
+	/* right-click: exit */
+	if (ev->button == Button3)
+		exit(1);
+
+	/* input field */
+	w = (!matches) ? mw - x : inputw;
+
+	/* left-click on input: clear input, */
+	if (ev->button == Button1 && (ev->y >= y && ev->y <= y + h)) {
+		insert(NULL, -cursor);
+		drawmenu();
+		return;
+	}
+	/* middle-mouse click: paste selection */
+	if (ev->button == Button2) {
+		XConvertSelection(dpy, (ev->state & ShiftMask) ? clip : XA_PRIMARY,
+		                  utf8, utf8, win, CurrentTime);
+		drawmenu();
+		return;
+	}
+	/* scroll up */
+	if (ev->button == Button4 && prev) {
+		sel = curr = prev;
+		calcoffsets();
+		drawmenu();
+		return;
+	}
+	/* scroll down */
+	if (ev->button == Button5 && next) {
+		sel = curr = next;
+		calcoffsets();
+		drawmenu();
+		return;
+	}
+	if (ev->button != Button1)
+		return;
+	if (ev->state & ~ControlMask)
+		return;
+
+    w = mw - x;
+    for (item = curr; item != next; item = item->right) {
+        y += h;
+        if (ev->y >= y && ev->y <= (y + h)) {
+            puts(item->text);
+            if (!(ev->state & ControlMask))
+                exit(0);
+            sel = item;
+            if (sel) {
+                sel->out = 1;
+                drawmenu();
+            }
+            return;
+        }
+    }
+}
+
+static void
 paste(void)
 {
 	char *p, *q;
@@ -609,6 +674,9 @@ run(void)
 			if (ev.xvisibility.state != VisibilityUnobscured)
 				XRaiseWindow(dpy, win);
 			break;
+		case ButtonPress:
+			buttonPress(&ev);
+			break;
 		}
 	}
 }
@@ -686,7 +754,7 @@ setup(void)
 	/* create menu window */
 	swa.override_redirect = True;
 	swa.background_pixel = scheme[SchemeNorm][ColBg].pixel;
-	swa.event_mask = ExposureMask | KeyPressMask | VisibilityChangeMask;
+	swa.event_mask = ExposureMask | KeyPressMask | VisibilityChangeMask | ButtonPressMask;
 	win = XCreateWindow(dpy, root, x, y, mw, mh, 0,
 	                    CopyFromParent, CopyFromParent, CopyFromParent,
 	                    CWOverrideRedirect | CWBackPixel | CWEventMask, &swa);
