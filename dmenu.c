@@ -180,11 +180,9 @@ drawmenu(void)
 	drw_setscheme(drw, scheme[SchemeNorm]);
 	if (textHidden) {
 		int textlen = strlen(text);
-		char *str = malloc(textlen+1);
-		for (int i=0; i<textlen; i++) {
-			str[i] = '*';
-		}
-		str[textlen] = 0;
+		char *str = ecalloc(textlen+1, 1);
+		memset(str, '*', textlen);
+		//str[textlen] = 0;
 		curpos = TEXTW(str) - TEXTW(&str[cursor]);
 		free(str);
 	} else {
