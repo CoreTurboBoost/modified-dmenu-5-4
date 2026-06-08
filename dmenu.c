@@ -178,15 +178,18 @@ drawmenu(void)
 	}
 
 	drw_setscheme(drw, scheme[SchemeNorm]);
-	int textlen = strlen(text);
-	char *str = malloc(textlen+1);
-	for (int i=0; i<textlen; i++) {
-		str[i] = '*';
+	if (textHidden) {
+		int textlen = strlen(text);
+		char *str = malloc(textlen+1);
+		for (int i=0; i<textlen; i++) {
+			str[i] = '*';
+		}
+		str[textlen] = 0;
+		curpos = TEXTW(str) - TEXTW(&str[cursor]);
+		free(str);
+	} else {
+		curpos = TEXTW(text) - TEXTW(&text[cursor]);
 	}
-	str[textlen] = 0;
-	//curpos = TEXTW(text) - TEXTW(&text[cursor]);
-	curpos = TEXTW(str) - TEXTW(&str[cursor]);
-	free(str);
 	if ((curpos += lrpad / 2 - 1) < w) {
 		drw_setscheme(drw, scheme[SchemeNorm]);
 		drw_rect(drw, x + curpos, 2, 2, bh - 4, 1, 0);
